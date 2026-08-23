@@ -354,6 +354,7 @@ export default function AlunosPage() {
     const nextDue = addOneMonthPreservingDay(dueDate);
     await updateDoc(doc(db, "students", student.id), {
       nextDueDate: formatDate(nextDue),
+      lastPaymentDate: formatDate(new Date()),
       status: "ativo",
     });
     await loadStudents();
