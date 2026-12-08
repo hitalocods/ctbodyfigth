@@ -164,6 +164,16 @@ function overdueDays(student: Student) {
   return diffDays(dueDate, normalizeToday());
 }
 
+const AUTO_MESSAGE_FOOTER =
+  "_Esta é uma mensagem automática, não é necessário responder._";
+
+function buildWhatsappUrl(whatsapp: string, text: string) {
+  const fullText = `${text}\n\n${AUTO_MESSAGE_FOOTER}`;
+  const message = encodeURIComponent(fullText);
+  const digits = whatsapp.replace(/\D/g, "");
+  return `https://wa.me/55${digits}?text=${message}`;
+}
+
 function whatsappLink(student: Student) {
   const dueDate = parseDate(student.nextDueDate);
   const today = normalizeToday();
@@ -179,9 +189,7 @@ function whatsappLink(student: Student) {
     text = `Olá, ${student.name}!\n\nPassando para lembrar que sua mensalidade do CT BODY FIGHT vencerá em breve.\n\nPara evitar atraso, pedimos que realize o pagamento até a data do vencimento.\n\nSe o pagamento já foi efetuado, por favor desconsidere esta mensagem.\n\nObrigado!\nCT BODY FIGHT`;
   }
 
-  const message = encodeURIComponent(text);
-  const digits = student.whatsapp.replace(/\D/g, "");
-  return `https://wa.me/55${digits}?text=${message}`;
+  return buildWhatsappUrl(student.whatsapp, text);
 }
 
 function suspensionLink(student: Student) {
@@ -194,9 +202,7 @@ Para regularizar, faça o Pix para ctbodyfight@gmail.com e envie o comprovante.
 Obrigado!
 CT BODY FIGHT`;
 
-  const message = encodeURIComponent(text);
-  const digits = student.whatsapp.replace(/\D/g, "");
-  return `https://wa.me/55${digits}?text=${message}`;
+  return buildWhatsappUrl(student.whatsapp, text);
 }
 
 function absentLink(student: Student) {
@@ -210,9 +216,7 @@ Bora voltar aos treinos? Estamos te esperando! 🔥
 
 CT BODY FIGHT`;
 
-  const message = encodeURIComponent(text);
-  const digits = student.whatsapp.replace(/\D/g, "");
-  return `https://wa.me/55${digits}?text=${message}`;
+  return buildWhatsappUrl(student.whatsapp, text);
 }
 
 export default function AlunosPage() {
